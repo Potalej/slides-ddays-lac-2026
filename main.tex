@@ -1,0 +1,259 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer Presentation
+% LaTeX Template
+% Version 1.0 (10/11/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+    portuguese,
+    9pt,
+    xcolor={svgnames},
+    hyperref={colorlinks,urlcolor=DarkBlue,linkcolor=.,citecolor=.}
+    ]{beamer}
+\usepackage{babel}
+
+\usepackage{multimedia}
+\usepackage{ragged2e}
+\usepackage{graphicx}% Include figure files
+\usepackage{bm}% bold math
+\usepackage{amssymb,amsmath,amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage[b]{esvect}    
+\usepackage{cancel}
+\usepackage{subcaption}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{tikz-cd} % para desenhar
+\tikzset{
+  every picture/.prefix style={
+    execute at begin picture=\shorthandoff{"}
+  }
+}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicend{\textbf{fim}}
+\algrenewcommand\algorithmicreturn{\textbf{retorne}}
+
+\usepackage{csquotes}
+\usepackage[backend=biber, style=abnt, ittitles, maxcitenames=3]{biblatex}
+\addbibresource{main.bib}
+\renewcommand*{\bibfont}{\small}
+
+% Função para derivada de vetor
+\newcommand{\vet}[1]{\bm #1}
+\newcommand{\dvet}[1]{\bm {\dot #1}}
+\newcommand{\ddvet}[1]{\bm {\ddot #1}}
+% versor
+\newcommand{\versor}[1]{\hat{\vet #1}}
+% reais
+\newcommand{\R}{\mathbb{R}}
+% derivada
+\newcommand{\der}[2]{\dfrac{d #1}{d #2}}
+% derivada parcial
+\newcommand{\derpar}[2]{\dfrac{\partial #1}{\partial #2}}
+% produto interno
+\newcommand{\prodint}[2]{\left\langle #1, #2 \right\rangle}
+% hamiltoniano
+\newcommand{\Ham}{{\cal H}}
+% norma
+\newcommand\norma[1]{\left\Vert #1 \right\Vert}
+
+\setlength{\columnsep}{0cm}
+
+\mode<presentation> {
+
+% The Beamer class comes with a number of default slide themes
+% which change the colors and layouts of slides. Below this is a list
+% of all the themes, uncomment each in turn to see what they look like.
+
+% \usetheme{default}
+%\usetheme{AnnArbor}
+%\usetheme{Antibes}
+%\usetheme{Bergen}
+%\usetheme{Berkeley}
+%\usetheme{Berlin}
+%\usetheme{Boadilla}
+% \usetheme{CambridgeUS}
+\usetheme{Copenhagen}
+%\usetheme{Darmstadt}
+%\usetheme{Dresden}
+%\usetheme{Frankfurt}
+%\usetheme{Goettingen}
+%\usetheme{Hannover}
+%\usetheme{Ilmenau}
+%\usetheme{JuanLesPins}
+%\usetheme{Luebeck}
+%\usetheme{Madrid} 1
+%\usetheme{Malmoe}
+%\usetheme{Marburg}
+%\usetheme{Montpellier}
+%\usetheme{PaloAlto}
+%\usetheme{Pittsburgh}
+%\usetheme{Rochester}
+%\usetheme{Singapore}
+%\usetheme{Szeged}
+%\usetheme{Warsaw}
+
+% As well as themes, the Beamer class has a number of color themes
+% for any slide theme. Uncomment each of these in turn to see how it
+% changes the colors of your current slide theme.
+
+%\usecolortheme{albatross}
+%\usecolortheme{beaver}
+%\usecolortheme{beetle}
+%\usecolortheme{crane}
+%\usecolortheme{dolphin}
+%\usecolortheme{dove}
+%\usecolortheme{fly}
+%\usecolortheme{lily}
+%\usecolortheme{orchid}
+%\usecolortheme{rose}
+%\usecolortheme{seagull}
+%\usecolortheme{seahorse}
+%\usecolortheme{whale}
+%\usecolortheme{wolverine}
+
+%\setbeamertemplate{footline} % To remove the footer line in all slides uncomment this line
+%\setbeamertemplate{footline}[page number] % To replace the footer line in all slides with a simple slide count uncomment this line
+
+\setbeamertemplate{navigation symbols}{} % To remove the navigation symbols from the bottom of all slides uncomment this line
+}
+
+\usepackage{graphicx} % Allows including images
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\setbeamertemplate{headline}{
+    \begin{beamercolorbox}[ht=2ex,dp=0.5ex]{section in head/foot}
+        \insertsectionnavigationhorizontal{\paperwidth}{}{}
+    \end{beamercolorbox}
+}
+
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title[Numerical investigation of gravitational arrows of time]
+{Numerical investigation of gravitational arrows of time in the N-body problem}
+
+\author{
+  Octavio Augusto Potalej\inst{1} \and Eduardo Colli\inst{1}
+} % Your name
+\institute[IME] % Your institution as it will appear on the bottom of every slide, may be shorthand to save space
+{
+  \inst{1}%
+  Instituto de Matemática, Estatística e Ciência da Computação \\
+  Universidade de São Paulo
+}
+\date{Dezember, 2026} % Date, can be changed to a custom date
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\setbeamerfont{footnote}{size=\tiny}
+
+
+\begin{document}
+
+\begin{frame}
+    \frametitle{}
+    \titlepage % Print the title page as the first slide
+
+    % \begin{textblock*}{4cm}(5.65cm,6.5cm)
+    %     \includegraphics[width=1.7cm]{img/coloquinho.png}
+    % \end{textblock*}
+
+    % \begin{figure}
+    %     \centering
+    %     \includegraphics[width=0.1\linewidth]{img/coloquinho.png}
+    %     \label{fig:coloquinho}
+    % \end{figure}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%	PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+
+% \begin{frame}
+% \justifying
+% \frametitle{Esquema}
+
+% \begin{itemize}
+%     \item Problema de N-corpos
+%     \item Valores iniciais
+%     \item Métodos hierárquicos
+%     \item Métodos de integração
+%     \item Setas do tempo e dinâmica relacional
+% \end{itemize}
+
+\begin{frame}
+\frametitle{Table of Contents}
+\tableofcontents
+\end{frame}
+    
+\end{frame}
+
+%------------------------------------------------
+%------------------------------------------------
+%------------------------------------------------
+
+% \small
+
+\section{The Gravitational N-body Problem}
+\footnotesize
+\input{secoes/problema_de_n_corpos}
+\small
+
+\section{Hierarchical Tree Methods}
+% \footnotesize
+\input{secoes/hierarquicos}
+\small
+
+\section{Numerical integration}
+% \footnotesize
+\input{secoes/integracao}
+\small
+
+\section{The Gravitational Arrows of time}
+% \footnotesize
+\input{secoes/setas}
+\small
+
+
+%------------------------------------------------
+
+\begin{frame}[allowframebreaks]
+\justifying
+\frametitle{Referências} 
+\nocite{*}
+\small
+\printbibliography
+\end{frame}
+
+%------------------------------------------------
+
+\end{document}

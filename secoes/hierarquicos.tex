@@ -1,0 +1,95 @@
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Hierarchical Tree methods}
+
+\begin{itemize}
+    \item We can subdivide the domain and describe it with a tree.
+
+    \begin{columns}[c]
+        \column{.5\textwidth}\justifying
+            \begin{figure}
+                \centering
+                \includegraphics[width=.5\linewidth]{img/quadtree.png}
+            \end{figure}
+    
+        \column{.5\textwidth}\justifying
+            \begin{figure}
+                \centering
+                \includegraphics[width=.9\linewidth]{img/tree.png}
+            \end{figure}
+    \end{columns}
+    
+    \item A body distant from a cluster may see the cluster as a big particle without loosing much information. We have the \textit{angle criterion}\footnotemark: $s/d \leq \theta$.
+
+    \footnotetext{J. Barnes and P. Hut, ``A hierarchical O(N log N) force-calculation algorithm'' (1986)}
+    
+    \begin{columns}[c]
+        \column{.25\textwidth}\justifying
+            \begin{figure}
+                \includegraphics[width=45px]{img/angle2.png}
+            \end{figure}
+    
+        \column{.6\textwidth}\justifying
+            \begin{figure}
+                \includegraphics[width=\linewidth]{img/angle_criterion.png}
+            \end{figure}
+    \end{columns}
+
+    \item We can use multipole expansions to improve the approximation.\footnotemark
+
+    \footnotetext{L. Hernquist, ``Performance Characteristics of Tree Codes'' (1987)}
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Hierarchical Tree methods}
+
+\setlength{\leftmargini}{0.95em}
+\setlength{\leftmarginii}{0.95em}
+
+\begin{columns}[c]
+\column{.5\textwidth}\justifying
+    \begin{block}{Barnes \& Hut (1986)}
+        \begin{itemize}
+            \item Each particle has its own interaction list.
+            \item Usually up to quadrupole, but octupoles may be useful in collisional systems\footnotemark.
+            \item \textbf{Parallelization}: trivial, but a lot of tree traversals.
+            \item \textbf{Conservation}: breaks Newton's 3rd law, so breaks all the first integrals.
+            \item \textbf{Costs}: $O(N \log N)$.
+        \end{itemize}
+        \begin{figure}
+            \centering
+            \includegraphics[width=.4\linewidth]{img/barnes.png}
+        \end{figure}
+    \end{block}
+
+\column{.5\textwidth}\justifying
+    \begin{block}{Dehnen (2000, 2002)}
+        \begin{itemize}
+            \item Dual-traversal one time, cell-cell interactions and quadrupole expansions.
+            \item \textbf{Parallelization}: possible, but not trivial.
+            \item \textbf{Conservation}: mutual forces, so conserves linear momentum. With octupoles, we can also conserves angular momentum\footnotemark.
+            \item \textbf{Costs}: $O(N)$ (if $N$ is big enough).
+        \end{itemize}
+        \begin{figure}
+            \centering
+            \includegraphics[width=.7\linewidth]{img/dehnen.png}
+        \end{figure}
+    \end{block}
+
+\end{columns}
+
+\footnotetext[3]{S. Aarseth, S. McMillan, ``An O(N N) Integration Scheme for Collisional Stellar Systems'' (1993)}
+\footnotetext{D. C. Marcello, ``A Very Fast And Angular Momentum Conserving Tree Code'' (2017)}
+
+\end{frame}
+
+%------------------------------------------------

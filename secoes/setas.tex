@@ -1,0 +1,267 @@
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Measuring evolution}
+
+\begin{block}{Distances}
+
+For the N-body problem, one can measure the size of the system with two observables:
+\begin{equation*}
+    I = \dfrac{1}{M_{total}} \sum_{a < b} m_a m_b ||q_a - q_b||^2,
+    \quad
+    V = - \sum_{a < b} G \dfrac{m_a m_b}{r_{ab}}.
+\end{equation*}
+ 
+We can measure the \textit{shape} of the system as a relation between $I$ and $V$: this is the \textit{complexity}\footnotemark:
+\[
+\boxed{
+    C_S := |V| \sqrt{I}
+}
+\]
+
+\end{block}
+
+\begin{block}{Evolution}
+
+The evolution rate of $I$ is the \textit{dilatational momentum}:
+\begin{equation*}
+    D := \dfrac{1}{2} \dot I = \sum_{a=1}^N \langle q_a, p_a \rangle.
+\end{equation*}
+
+The acceleration of $I$ is given by the Lagrange-Jacobi identity:
+\begin{equation*}
+    \ddot I = 4 E - 2 V.
+\end{equation*}
+
+\end{block}
+
+\footnotetext{Julian Barbour, ``Scale-invariant gravity: particle dynamics'' (2003)}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Expanding systems}
+
+\begin{block}{}
+    \begin{itemize}
+        \item If $E \geq 0$, $\ddot I \geq 0$ so $I$ increases quadratically from a point in the time. 
+        
+        \item From this point, two futures emerges. It's called the \textit{Janus Point}\footnotemark.
+    \end{itemize}
+\end{block}
+
+\footnotetext{J. Barbour, T. Koslowski, F. Mercati, ``Identification of a Gravitational Arrow of Time'' (2014)}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=.60\linewidth]{img/complexidade.png}
+    \caption{$1000$-body problem with $E = 0$ (all first-integrals $0$ too)}
+\end{figure}
+\vspace{-0.5cm}
+\begin{exampleblock}{}
+    The dilatational momentum $D$ evolves monotonically. One can re-parametrize the equations of motion with $D$ as the time coordinate.
+\end{exampleblock}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Re-parametrizing the N-body problem}
+
+\begin{block}{Scale-invariant system}
+
+\begin{itemize}
+    \item $D$ is canonically conjugate with $\log R$, $R = \sqrt{I}$, $\{\log R, D\} = 1$. 
+    
+    \item So we have a new Hamiltonian function
+    \begin{equation*}
+        \mathcal H = - \log{(R/R_0)} + const,
+    \end{equation*}
+    so the system is \textit{scale-invariant}.
+
+    \item To get scale-invariant coordinates, we can remove the $R$ and $D$ contributions\footnotemark:
+        \begin{equation*}
+            \sigma_a = \dfrac{\sqrt{m_a}}{R} q_a,
+            \quad
+            \pi_a = \dfrac{R}{\sqrt{m_a} D_0} p_a - \dfrac{D}{D_0} \sigma_a.
+        \end{equation*}
+\end{itemize}
+
+\end{block}
+
+
+\begin{exampleblock}{Properties}
+    \begin{itemize}
+        \item Unitary moment of inertia: $I_\sigma = \sum_{a=1}^N ||\sigma_a||^2 = 1$;
+
+        \item Scale-invariant: $D_{\sigma,\pi} = \sum_{a=1}^N \langle \sigma_a, \pi_a \rangle = 0$.
+
+        \item Zero total momentum: $\sum_{a=1}^N \sqrt{m_a} \pi_a = 0$.
+    \end{itemize}
+\end{exampleblock}
+
+\footnotetext{J. Barbour, T. Koslowski, F. Mercati, ``The solution to the problem of time in shape dynamics'' (2013)}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Kinect and potential energy}
+
+\begin{block}{Kinect energy}
+
+We can decompose the kinect energy $T$ into the \textit{dilatational} and the \textit{shape} parts:
+\begin{equation*}
+T_{dil} = \dfrac{D^2}{2R^2},
+\quad
+T_{shape} = \dfrac{D_0 K_s}{2 R^2},
+\quad
+K_S = \sum_{a=1}^N ||\pi_a||^2.
+\end{equation*}
+
+\end{block}
+
+\begin{block}{Potential energy}
+
+To have a scale-invariant system, our potential must be homogeneous of degree $-2$. A good candidate is the \textit{complexity}!
+\begin{equation*}
+    C_S = |V| \sqrt{I}.
+\end{equation*}
+
+\end{block}
+
+\begin{block}{Explicit Hamiltonian}
+    If $E=0$ and all the other first integrals vanishes, we have the time-dependent Hamiltonian system with time $\tau := D/D_0$:
+    \begin{equation*}
+        \mathcal H(\tau) = \log{(K_s + \tau^2)} - \log{C_S}.
+    \end{equation*}
+\end{block}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{How does it look?}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{img/2048_body_5.png}
+    \caption{$2048$-body problem with $E = 0$ (all first-integrals are $0$ too). Lines are 5 points before each point.}
+\end{figure}
+
+\href{https://ime.usp.br/~oapotalej/arquivos/ddays2026/2048}{Animations}
+
+\begin{alertblock}{}
+They are slowing down and... stopping? Why?
+\end{alertblock}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Scale acts as friction}
+
+Defining $\lambda := \log{\tau}$ and $\omega_a := \pi_a / \tau$, we can have an autonomous Hamiltonian from $\mathcal H$:
+\begin{equation*}
+    \mathcal H_0 = \log{\left(\sum_{a=1}^N ||\omega_a||^2 + 1\right)} - \log{C_S},
+\end{equation*}
+and the non-canonical equations are\footnotemark:
+
+\[
+\boxed{
+    \dfrac{d \sigma_a}{d \lambda} = \dfrac{\partial \mathcal H_0}{\partial \omega_a},
+    \quad
+    \dfrac{d \omega_a}{d \lambda} = - \dfrac{\partial \mathcal H_0}{\partial \sigma_a} - \omega_a.
+}
+\]
+
+\footnotetext{J. Barbour, T. Koslowski, F. Mercati, ``Identification of a Gravitational Arrow of Time'' (2014)}
+
+\begin{exampleblock}{}
+The momenta coordinates have a non-canonical terms that introduces \textit{friction}!
+\end{exampleblock}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={
+        draw,
+        rectangle,
+        rounded corners,
+        minimum width=3cm,
+        minimum height=1cm,
+        align=center
+    },
+    >=stealth
+]
+
+\node[box] (A) {Escaping in the\\Newtonian\\Absolute Space};
+\node[box, right=3cm of A] (B) {Slowing down in the\\Shape Space};
+
+\draw[->, thick] (A) -- node[midway, above] {Scale-invariance } (B);
+
+\end{tikzpicture}
+\end{center}
+
+\begin{block}{}
+This is an assymetry in the orbits, so the system have a time-direction. This is the arrow of time.
+\end{block}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{And we can use numerical methods to study it}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{img/16384_complexity_pp_bh.png}
+    \caption{Complexity in one of the futures for a $16384$-body problem with $E = 0$ (all first-integrals are $0$ too).}
+\end{figure}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{And we can use numerical methods to study it}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{img/time_pp_bh.png}
+    \caption{Error in energy for the $16384$-body problem.}
+\end{figure}
+
+\href{https://ime.usp.br/~oapotalej/arquivos/ddays2026/16384}{Animations}
+
+\end{frame}
+
+%------------------------------------------------

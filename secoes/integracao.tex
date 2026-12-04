@@ -1,0 +1,98 @@
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Classical general methods}
+
+\begin{columns}[c]
+\column{.5\textwidth}\justifying
+    \begin{block}{Runge-Kutta methods}
+          \begin{align*}
+            y_{n+1} &= y_n + \Delta t \sum_{i=i}^s b_i \kappa_i, \\
+            \kappa_i &= f\left(t_n + c_i \Delta t, y_n + \Delta t \sum_{j=1}^s a_{i,j} \kappa_j \right)
+          \end{align*}
+    \end{block}
+
+\column{.5\textwidth}\justifying
+    \begin{block}{Linear multistep methods}
+      \begin{equation*}
+        y_{n+1} = \sum_{i=0}^s \alpha_i y_{n - i} + \Delta t \sum_{j=0}^s \beta_j f(t_{n-j}, y_{n-j}).
+      \end{equation*}
+    \end{block}
+
+\end{columns}
+
+\begin{alertblock}{}
+  None of them takes into account what kind of problem that we want to solve!
+\end{alertblock}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Numerical integration}
+
+\begin{block}{Symplectic integrators\footnotemark}
+  \begin{itemize}
+    \item The $N$-problem is a Hamiltonian system, so we can construct numerical integrators that are also symplectic maps.
+    \begin{equation}
+      (D\Phi_h)^T \bm \Omega (D \Phi_h) = \bm \Omega,
+      \quad
+      \bm \Omega = \begin{bmatrix}
+        \bm 0 & \bm I \\ - \bm I & \bm 0
+      \end{bmatrix}.
+    \end{equation}
+
+    \item We construct they for separable $H = T + V$ solving exactly $\dot z = \nabla_{z} T$ and $\dot z = - \nabla_{z} V$ and doing compositions: $\Phi_h = \Phi_{h/2}^V \circ \Phi_{h/2}^T$.
+  \end{itemize}
+\end{block}
+
+\footnotetext{T. Stuchi, ``Symplectic integrators revisited'' (2002)}
+
+\begin{exampleblock}{Examples of symplectic integrators}
+  \begin{columns}[c]
+  \column{.4\textwidth}
+      \textbf{Symplectic Euler (1st order):}
+      \begin{align*}
+        p_{k+1} &= p_k + h F(q_k), \\
+        q_{k+1} &= q_k + h p_{k+1} / m. \\
+        &
+      \end{align*}
+
+  \column{.4\textwidth}
+      \textbf{Verlet/Leapfrog (2nd order):}
+      \begin{align*}
+        p_{k+\frac{1}{2}} &= p_k + \frac{h}{2} F(q_k),
+        \\
+        q_{k+1} &= q_k + h p_{k+\frac{1}{2}} / m, \\
+        p_{k+1} &= p_{k+\frac{1}{2}} + \frac{h}{2} F(q_{k+1}).
+      \end{align*}
+
+  \end{columns}
+\end{exampleblock}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
+\frametitle{Numerical integration}
+
+\begin{block}{Runge-Kutta 4th order vs Verlet (2nd order)}
+\begin{figure}
+    \centering
+    \includegraphics[width=.75\linewidth]{img/energy.png}
+    \caption{Error in the energy of a $N=2048$-problem integrated with Runge-Kutta 4 and Verlet (2).}
+\end{figure}
+\end{block}
+
+\end{frame}
+
+%------------------------------------------------

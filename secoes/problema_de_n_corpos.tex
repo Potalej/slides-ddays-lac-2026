@@ -1,0 +1,42 @@
+\begin{frame}
+\justifying
+\frametitle{The gravitational N-body problem}
+
+\begin{block}{N-body problem}
+    \begin{equation}
+        \begin{cases}
+            \dot q_i = p_i / m_i, \\
+            \dot p_i = - \partial V / \partial q_i,
+        \end{cases}
+        \quad
+        V = - G \sum_{a < b} \dfrac{m_a m_b}{r_{ab}}.
+    \end{equation}
+\end{block}
+
+\begin{block}{Hamiltonian}
+    \begin{equation}
+        H(q,p) = T(p) + V(q),
+        \quad
+        T = \sum_{i=1}^N \dfrac{||p_i||^2}{2 m_i}.
+    \end{equation}
+\end{block}
+
+\begin{block}{First integrals}
+    \begin{itemize}
+        \item Total energy $E \equiv H$;
+        \item Total angular momentum $J = \sum_{a=1}^N q_a \times p_a$;
+        \item Total linear momentum $P = \sum_{a=1}^N p_a$;
+        \item Center of mass integral $G(t) = M_{total} q_{cm} - t P$.
+    \end{itemize}
+\end{block}
+
+\begin{alertblock}{}
+\begin{itemize}
+    \item To evaluate the forces we have $O(N^2)$ operations. This is very expensive!
+    \item We can obtain the forces with less operations by approximating what is distant.
+\end{itemize}
+\end{alertblock}
+
+\end{frame}
+
+%------------------------------------------------

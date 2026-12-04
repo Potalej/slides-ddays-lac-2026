@@ -1,0 +1,144 @@
+@article{stuchi_2002,  
+  title={Symplectic integrators revisited},  
+  volume={32},  
+  ISSN={0103-9733},  
+  DOI={10.1590/S0103-97332002000500022},  
+  number={4},  
+  journal={Brazilian Journal of Physics},  
+  publisher={Sociedade Brasileira de Física},  
+  author={Stuchi, T.J.},  
+  year={2002},  
+  month={Dec},  
+  pages={958–979} 
+}
+
+@InProceedings{barnes:1986,
+author="Barnes, Joshua E.",
+editor="Hut, Piet
+and McMillan, Stephen L. W.",
+title="An efficient N-body algorithm for a fine-grain parallel computer",
+booktitle="The Use of Supercomputers in Stellar Dynamics",
+year="1986",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="175--180",
+isbn="978-3-540-47361-9"
+}
+
+@article{hernquist:1987,
+  author = {{Hernquist}, Lars},
+  title = "{Performance Characteristics of Tree Codes}",
+journal = {apjs},
+keywords = {Computational Astrophysics, Fortran, Hierarchies, Many Body Problem, Trees (Mathematics), Astronomical Models, Cray Computers, Memory (Computers), Astrophysics, NUMERICAL METHODS},
+    year = 1987,
+  month = aug,
+  volume = {64},
+  pages = {715},
+    doi = {10.1086/191215},
+  adsurl = {https://ui.adsabs.harvard.edu/abs/1987ApJS...64..715H},
+adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}
+
+@article{mcmillan_aarseth:1993,
+  author = {{McMillan}, Stephen L.~W. and {Aarseth}, Sverre J.},
+  title = "{An O(N N) Integration Scheme for Collisional Stellar Systems}",
+journal = {apj},
+keywords = {Celestial Mechanics, Collisions, Galactic Clusters, Globular Clusters, Star Clusters, Stellar Systems, Algorithms, Cosmology, Digital Simulation, Numerical Integration, Astrophysics, CELESTIAL MECHANICS, STELLAR DYNAMICS, METHODS: NUMERICAL},
+    year = 1993,
+  month = sep,
+  volume = {414},
+  pages = {200},
+    doi = {10.1086/173068},
+  adsurl = {https://ui.adsabs.harvard.edu/abs/1993ApJ...414..200M},
+adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}
+
+@article{dehnen:2000,
+doi = {10.1086/312724},
+url = {https://doi.org/10.1086/312724},
+year = {2000},
+month = {jun},
+publisher = {},
+volume = {536},
+number = {1},
+pages = {L39},
+author = {Dehnen, Walter},
+title = {A Very Fast and Momentum-conserving Tree
+Code},
+journal = {The Astrophysical Journal},
+abstract = {The tree code for the approximate evaluation of gravitational forces is extended and substantially accelerated by including mutual cell-cell interactions. These are computed by a Taylor series in Cartesian coordinates and in a completely symmetric fashion, such that Newton's third law is satisfied by construction and that therefore momentum is exactly conserved. The computational effort is further reduced by exploiting the mutual symmetry of the interactions. For typical astrophysical problems with N = 105 and at the same level of accuracy, the new code is about 4 times faster than the tree code. For large N, the computational costs are found to scale almost linearly with N, which can also be supported by a theoretical argument, and the advantage over the tree code increases with ever larger N.}
+}
+
+@article{dehnen:2002,
+title = {A Hierarchical O(N) Force Calculation Algorithm},
+journal = {Journal of Computational Physics},
+volume = {179},
+number = {1},
+pages = {27-42},
+year = {2002},
+issn = {0021-9991},
+doi = {https://doi.org/10.1006/jcph.2002.7026},
+url = {https://www.sciencedirect.com/science/article/pii/S0021999102970269},
+author = {Walter Dehnen},
+abstract = {A novel code for the approximate computation of long-range forces between N mutually interacting bodies is presented. The code is based on a hierarchical tree of cubic cells and features mutual cell–cell interactions which are calculated via a Cartesian Taylor expansion in a symmetric way, such that total momentum is conserved. The code benefits from an improved and simple multipole acceptance criterion that reduces the force error and the computational effort. For N≳104, the computational costs are found empirically to rise sublinearly with N. For applications in stellar dynamics, this is the first competitive code with complexity O(N); it is faster than the standard tree code by a factor of 10 or more.}
+}
+
+@article{marcello:2017,
+doi = {10.3847/1538-3881/aa7b2f},
+url = {https://doi.org/10.3847/1538-3881/aa7b2f},
+year = {2017},
+month = {aug},
+publisher = {The American Astronomical Society},
+volume = {154},
+number = {3},
+pages = {92},
+author = {Marcello, Dominic C.},
+title = {A Very Fast and Angular Momentum Conserving Tree Code},
+journal = {The Astronomical Journal},
+abstract = {There are many methods used to compute the classical gravitational field in astrophysical simulation codes. With the exception of the typically impractical method of direct computation, none ensure conservation of angular momentum to machine precision. Under uniform time-stepping, the Cartesian fast multipole method of Dehnen (also known as the very fast tree code) conserves linear momentum to machine precision. We show that it is possible to modify this method in a way that conserves both angular and linear momenta.}
+}
+
+@article{barbour:2003,
+doi = {10.1088/0264-9381/20/8/310},
+url = {https://doi.org/10.1088/0264-9381/20/8/310},
+year = {2003},
+month = {mar},
+publisher = {},
+volume = {20},
+number = {8},
+pages = {1543},
+author = {Julian Barbour},
+title = {Scale-invariant gravity: particle dynamics},
+journal = {Classical and Quantum Gravity},
+abstract = {A new and universal method for implementing scale invariance, called best matching, is presented. It extends to scaling the method introduced by Bertotti and the author to create a fully relational dynamics that satisfies Mach's principle. The method is illustrated here in the context of non-relativistic gravitational particle dynamics. It leads to far stronger predictions than general Newtonian dynamics. The energy and angular momentum of an ‘island universe’ must be exactly zero and its size, measured by its moment of inertia, cannot change. This constancy is enforced because the scale invariance requires all potentials to be homogeneous of degree −2. It is remarkable that one can nevertheless exactly recover the standard observed Newtonian laws and forces, which are merely accompanied by an extremely weak universal force like that due to Einstein's cosmological constant. In contrast to Newtonian and Einsteinian dynamics, both the gravitational constant G and the strength of the cosmological force are uniquely determined by the matter distribution of the universe. Estimates of their values in agreement with observations are obtained. Best matching implements a dynamics of pure shape for which the action is a dimensionless number. If the universe obeys such a scale-invariant law, steadily increasing inhomogeneity, not expansion of the universe, causes the Hubble redshift. The application of best matching to geometrodynamics is treated in a companion paper.}
+}
+
+@article{Barbour2013,
+  title = {The solution to the problem of time in shape dynamics},
+  volume = {31},
+  ISSN = {1361-6382},
+  url = {http://dx.doi.org/10.1088/0264-9381/31/15/155001},
+  DOI = {10.1088/0264-9381/31/15/155001},
+  number = {15},
+  journal = {Classical and Quantum Gravity},
+  publisher = {IOP Publishing},
+  author = {Barbour,  Julian and Koslowski,  Tim and Mercati,  Flavio},
+  year = {2014},
+  month = July,
+  pages = {155001}
+}
+
+@article{barbour:2014,
+  title = {Identification of a Gravitational Arrow of Time},
+  author = {Barbour, Julian and Koslowski, Tim and Mercati, Flavio},
+  journal = {Phys. Rev. Lett.},
+  volume = {113},
+  issue = {18},
+  pages = {181101},
+  numpages = {5},
+  year = {2014},
+  month = {Oct},
+  publisher = {American Physical Society},
+  doi = {10.1103/PhysRevLett.113.181101},
+  url = {https://link.aps.org/doi/10.1103/PhysRevLett.113.181101}
+}
