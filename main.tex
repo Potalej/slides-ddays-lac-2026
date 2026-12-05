@@ -181,10 +181,18 @@
 \begin{frame}
     \frametitle{}
     \titlepage % Print the title page as the first slide
+    
+    \begin{textblock*}{1cm}(1cm,6.5cm)
+      \includegraphics[width=1.2cm]{img/logos/ime.png}
+    \end{textblock*}
 
-    % \begin{textblock*}{4cm}(5.65cm,6.5cm)
-    %     \includegraphics[width=1.7cm]{img/coloquinho.png}
-    % \end{textblock*}
+    \begin{textblock*}{1.5cm}(2.5cm,7cm)
+      \includegraphics[width=1.7cm]{img/logos/usp.png}
+    \end{textblock*}
+
+    \begin{textblock*}{1.5cm}(9.2cm,6.5cm)
+      \includegraphics[width=2.8cm]{img/logos/ddays.png}
+    \end{textblock*}
 
     % \begin{figure}
     %     \centering
@@ -243,6 +251,27 @@
 \input{secoes/setas}
 \small
 
+\begin{frame}
+    \centering
+    \vspace{0.5cm}
+    \scalebox{3}{Thank you!}
+    
+    \begin{textblock*}{1cm}(1cm,6.1cm)
+      \includegraphics[width=1.5cm]{img/logos/ime.png}
+    \end{textblock*}
+
+    \begin{textblock*}{1.5cm}(3.2cm,6.8cm)
+      \includegraphics[width=2.5cm]{img/logos/usp.png}
+    \end{textblock*}
+
+    \begin{textblock*}{1.5cm}(6.5cm,6.5cm)
+      \includegraphics[width=1.9cm]{img/logos/capes.png}
+    \end{textblock*}
+
+    \begin{textblock*}{1.5cm}(9.1cm,6.5cm)
+      \includegraphics[width=3.2cm]{img/logos/ddays.png}
+    \end{textblock*}
+\end{frame}
 
 %------------------------------------------------
 
@@ -255,5 +284,28 @@
 \end{frame}
 
 %------------------------------------------------
+\begin{frame}
+\justifying
+\frametitle{Collisions}
+
+\begin{block}{Elastic collisions}
+  \begin{equation*}
+  v_a^{after} = v_a^{before} + m_b k_{a,b} N_{a,b},
+  \quad
+  v_b^{after} = v_b^{before} - m_a k_{a,b} N_{a,b}
+  \end{equation*}
+
+  \begin{equation*}
+    k_{a,b} = \dfrac{2}{m_a + m_b} \langle v_b^{before} - v_a^{before}, N_{a,b} \rangle
+  \end{equation*}
+\end{block}
+
+\begin{block}{How does it affects the arrows of time?}
+  \begin{equation*}
+    D_{after} = D_{before} - m_a m_b k_{a,b} || q_b - q_a ||.
+  \end{equation*}
+\end{block}
+
+\end{frame}
 
 \end{document}
