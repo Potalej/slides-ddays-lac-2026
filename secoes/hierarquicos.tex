@@ -20,6 +20,8 @@
                 \includegraphics[width=.9\linewidth]{img/tree.png}
             \end{figure}
     \end{columns}
+
+    \pause
     
     \item A body distant from a cluster may see the cluster as a big particle without loosing much information. We have the \textit{angle criterion}\footnotemark: $s/d \leq \theta$.
 
@@ -55,15 +57,21 @@
 \setlength{\leftmargini}{0.95em}
 \setlength{\leftmarginii}{0.95em}
 
+\only<3>{
+    \begin{textblock*}{1cm}(3cm,1.2cm)
+        \includegraphics[width=0.9cm]{img/arrow.png}
+    \end{textblock*}
+}
+
 \begin{columns}[c]
-\column{.5\textwidth}\justifying
+\column<1->{.5\textwidth}\justifying
     \begin{block}{Barnes \& Hut (1986)}
         \begin{itemize}
             \item Each particle has its own interaction list.
             \item Usually up to quadrupole, but octupoles may be useful in collisional systems\footnotemark.
-            \item \textbf{Parallelization}: trivial, but a lot of tree traversals.
-            \item \textbf{Conservation}: breaks Newton's 3rd law, so breaks all the first integrals.
-            \item \textbf{Costs}: $O(N \log N)$.
+            \item \textbf{Parallelization}: \textcolor{DarkGreen}{trivial}.
+            \item \textbf{Conservation}: \textcolor{red}{Newton's 3rd law, so breaks all the first integrals}.
+            \item \textbf{Costs}: \textcolor{DarkGreen}{$O(N \log N)$}.
         \end{itemize}
         \begin{figure}
             \centering
@@ -71,13 +79,13 @@
         \end{figure}
     \end{block}
 
-\column{.5\textwidth}\justifying
+\column<2->{.5\textwidth}\justifying
     \begin{block}{Dehnen (2000, 2002)}
         \begin{itemize}
             \item Dual-traversal one time, cell-cell interactions and quadrupole expansions.
-            \item \textbf{Parallelization}: possible, but not trivial.
-            \item \textbf{Conservation}: mutual forces, so conserves linear momentum. With octupoles, we can also conserves angular momentum\footnotemark.
-            \item \textbf{Costs}: $O(N)$ (if $N$ is big enough).
+            \item \textbf{Parallelization}: possible, but \textcolor{red}{not trivial}.
+            \item \textbf{Conservation}: mutual forces, so \textcolor{DarkGreen}{conserves linear momentum}. With octupoles, we can also \textcolor{DarkGreen}{conserves angular momentum}\footnotemark.
+            \item \textbf{Costs}: $O(N)$ \textcolor{red}{(if $N$ is big enough...)}.
         \end{itemize}
         \begin{figure}
             \centering
