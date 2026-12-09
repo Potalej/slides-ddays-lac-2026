@@ -2,6 +2,36 @@
 
 \begin{frame}
 \justifying
+\frametitle{Dynamical similarity}
+
+\begin{block}{Anisotropic rescaling}
+The rescaling of a solution $(q(t), p(t))$
+\begin{equation*}
+    \tilde q(\tilde t) = \alpha q(t),
+    \quad
+    \tilde p(\tilde t) = \alpha^{-1/2} p(t),
+    \quad
+    \tilde t = \alpha^{3/2} t,
+    \quad \alpha > 0
+\end{equation*}
+is also a solution for a N-body problem.
+\end{block}
+
+\vspace{4cm}
+\pause
+
+\begin{alertblock}{}
+Can we get an "objective" representation of the solutions? Something that do not depends on scales?
+\end{alertblock}
+
+\end{frame}
+
+%------------------------------------------------
+
+%------------------------------------------------
+
+\begin{frame}
+\justifying
 \frametitle{Measuring evolution}
 
 \begin{block}{Distances}
@@ -122,22 +152,7 @@ The acceleration of $I$ is given by the Lagrange-Jacobi identity:
 
 \begin{frame}
 \justifying
-\frametitle{Kinect and potential energy}
-
-\begin{block}{Kinect energy}
-
-We can decompose the kinect energy $T$ into the \textit{dilatational} and the \textit{shape} parts:
-\begin{equation*}
-T_{dil} = \dfrac{D^2}{2R^2},
-\quad
-T_{shape} = \dfrac{D_0 K_s}{2 R^2},
-\quad
-K_S = \sum_{a=1}^N ||\pi_a||^2.
-\end{equation*}
-
-\end{block}
-
-\pause
+\frametitle{Scale-invariant Hamiltonian}
 
 \begin{block}{Potential energy}
 
@@ -153,9 +168,26 @@ To have a scale-invariant system, our potential must be homogeneous of degree $-
 \begin{block}{Explicit Hamiltonian}
     If $E=0$ and all the other first integrals vanishes, we have the time-dependent Hamiltonian system with time $\tau := D/D_0$:
     \begin{equation*}
-        \mathcal H(\tau) = \log{(K_s + \tau^2)} - \log{C_S}.
+        \mathcal H(\tau) = \log{(K_s + \tau^2)} - \log{C_S},
+        \quad
+        K_S = \sum_{a=1}^N ||\pi_a||^2.
+    \end{equation*}
+
+    The equations of motions are:
+    \begin{equation*}
+        \dfrac{d \sigma_a}{d \tau} = \dfrac{2 \pi_a}{K_S + \tau^2},
+        \quad
+        \dfrac{\partial \log{C_S}}{\sigma_a} - \dfrac{K_S}{K_S + \tau^2} \sigma_a.
     \end{equation*}
 \end{block}
+
+\pause
+
+\begin{alertblock}{}
+Does this explicitly says something? For me, no...
+
+Let's see how it looks using numerical simulation!
+\end{alertblock}
 
 \end{frame}
 
@@ -217,6 +249,8 @@ and the non-canonical equations are\footnotemark:
 
 \footnotetext{J. Barbour, T. Koslowski, F. Mercati, ``Identification of a Gravitational Arrow of Time'' (2014)}
 
+\pause
+
 \begin{exampleblock}{}
 The momenta coordinates have a non-canonical terms that introduces \textit{friction}!
 \end{exampleblock}
@@ -243,7 +277,7 @@ The momenta coordinates have a non-canonical terms that introduces \textit{frict
 \end{center}
 
 \begin{block}{}
-This is an assymetry in the orbits, so the system have a time-direction. This is the arrow of time.
+This is an assymetry in the orbits, so the system have a time-direction defined by the relations between the bodies. We have a gravitational arrow of time!
 \end{block}
 
 \end{frame}
